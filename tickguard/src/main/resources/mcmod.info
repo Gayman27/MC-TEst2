@@ -1,0 +1,8 @@
+[{
+  "modid": "tickguard",
+  "name": "Tick Guard",
+  "description": "Adaptive lag governor: watches server tick time and sheds load in stages to keep TPS playable in large modpacks.",
+  "version": "${version}",
+  "mcversion": "1.12.2",
+  "authorList": ["You"]
+}]

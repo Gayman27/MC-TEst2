@@ -1,0 +1,8 @@
+[{
+  "modid": "tickboost",
+  "name": "Tick Boost",
+  "description": "Speeds up game ticking by a configurable multiplier (default 1.5x = +50%).",
+  "version": "${version}",
+  "mcversion": "1.12.2",
+  "authorList": ["You"]
+}]
