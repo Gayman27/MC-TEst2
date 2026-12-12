@@ -1,0 +1,27 @@
+name: Build mods
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mod: [tickboost, tickguard]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 8
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 4.9
+      - name: Build ${{ matrix.mod }}
+        working-directory: ${{ matrix.mod }}
+        run: gradle setupCIWorkspace build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.mod }}-jar
+          path: ${{ matrix.mod }}/build/libs/*.jar
